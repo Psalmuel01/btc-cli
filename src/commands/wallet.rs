@@ -31,7 +31,10 @@ pub async fn info(client: &RpcClient) -> Result<(), AppError> {
     output::header("Wallet");
     output::row("Name", name);
     output::row("Balance", format!("{:.8} BTC", info.balance));
-    output::row("Unconfirmed", format!("{:.8} BTC", info.unconfirmed_balance));
+    output::row(
+        "Unconfirmed",
+        format!("{:.8} BTC", info.unconfirmed_balance),
+    );
     output::row("Transactions", info.tx_count);
     output::footer();
 

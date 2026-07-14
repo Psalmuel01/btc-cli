@@ -38,7 +38,10 @@ mod tests {
 
     #[test]
     fn label_only() {
-        assert_eq!(build_params(Some("tips".into()), None), vec![Value::from("tips")]);
+        assert_eq!(
+            build_params(Some("tips".into()), None),
+            vec![Value::from("tips")]
+        );
     }
 
     #[test]

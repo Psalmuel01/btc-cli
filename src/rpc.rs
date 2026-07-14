@@ -101,8 +101,8 @@ impl RpcClient {
             .await
             .map_err(|err| AppError::InvalidResponse(err.to_string()))?;
 
-        let envelope: RpcResponse = serde_json::from_str(&text)
-            .map_err(|_| AppError::InvalidResponse(preview(&text)))?;
+        let envelope: RpcResponse =
+            serde_json::from_str(&text).map_err(|_| AppError::InvalidResponse(preview(&text)))?;
 
         if let Some(rpc_err) = envelope.error {
             return Err(rpc_err.into());
