@@ -1,0 +1,16 @@
+[package]
+name = "btc-cli"
+version = "0.1.0"
+edition = "2021"
+description = "A command-line client for Bitcoin Core's JSON-RPC interface"
+authors = ["Samuel Dahunsi <dahunsisamuel1st@gmail.com>"]
+
+[dependencies]
+clap = { version = "4", features = ["derive", "env"] }
+colored = "3"
+dotenvy = "0.15"
+reqwest = { version = "0.12", features = ["json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
