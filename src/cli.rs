@@ -34,4 +34,14 @@ pub enum Command {
         #[arg(long = "type", value_name = "TYPE")]
         address_type: Option<String>,
     },
+
+    /// Call any Bitcoin Core RPC method, e.g. `rpc getblockhash 200`
+    Rpc {
+        /// RPC method name, e.g. getblockcount
+        method: String,
+
+        /// Method arguments; numbers, booleans and JSON are auto-detected
+        #[arg(allow_hyphen_values = true)]
+        params: Vec<String>,
+    },
 }

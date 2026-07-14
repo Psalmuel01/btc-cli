@@ -36,5 +36,6 @@ async fn run(cli: Cli) -> Result<(), AppError> {
             label,
             address_type,
         } => commands::address::new_address(&client, label, address_type).await,
+        Command::Rpc { method, params } => commands::rpc::call(&client, &method, &params).await,
     }
 }
