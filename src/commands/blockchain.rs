@@ -25,7 +25,7 @@ pub async fn info(client: &RpcClient) -> Result<(), AppError> {
     output::row("Chain", &info.chain);
     output::row("Blocks", info.blocks);
     output::row("Headers", info.headers);
-    output::row("Difficulty", info.difficulty);
+    output::row("Difficulty", format_difficulty(info.difficulty));
     output::row(
         "Verification progress",
         format!("{:.2}%", info.verification_progress * 100.0),
@@ -33,4 +33,29 @@ pub async fn info(client: &RpcClient) -> Result<(), AppError> {
     output::footer();
 
     Ok(())
+}
+
+/// Regtest difficulty is ~4.66e-10, which reads better in scientific
+/// notation; anything of ordinary size prints as a plain number.
+fn format_difficulty(difficulty: f64) -> String {
+    if difficulty != 0.0 && difficulty.abs() < 0.001 {
+        format!("{difficulty:.6e}")
+    } else {
+        format!("{difficulty}")
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn tiny_difficulty_uses_scientific_notation() {
+        assert_eq!(format_difficulty(4.656542373906925e-10), "4.656542e-10");
+    }
+
+    #[test]
+    fn ordinary_difficulty_prints_plainly() {
+        assert_eq!(format_difficulty(1.0), "1");
+    }
 }
